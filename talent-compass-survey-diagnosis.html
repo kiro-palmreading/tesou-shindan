@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5QGZDWRNYE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5QGZDWRNYE');
+</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1531750675449118');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>才能コンパス診断</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap');
+
+:root {
+  --sky: #5ba3d9;
+  --sky-light: #a8d4f0;
+  --sky-pale: #e8f4fc;
+  --sky-bg: #f0f8ff;
+  --navy: #1a3a5c;
+  --navy-mid: #2a5280;
+  --white: #ffffff;
+  --text-dark: #1a3a5c;
+  --text-mid: #4a6a8a;
+  --text-light: #7a9ab8;
+  --border: rgba(91,163,217,0.28);
+  --shadow: rgba(91,163,217,0.14);
+  --accent: #f07a5a;
+  --accent-dark: #d9603f;
+  --error: #c8503c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--sky-bg);
+  color: var(--text-dark);
+  min-height: 100vh;
+  font-size: 18px;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+
+/* ===== FV ===== */
+.fv-area {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 14px 16px 4px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.fv-copy {
+  position: relative;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px 16px 17px;
+  box-shadow: 0 3px 18px var(--shadow);
+}
+
+.fv-label {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--sky-pale);
+  border: 1px solid var(--border);
+  color: var(--navy-mid);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+.fv-lead {
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.8;
+}
+
+.fv-title {
+  margin-top: 9px;
+  color: var(--navy);
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(25px, 7vw, 32px);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+}
+
+.fv-proof {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  color: var(--text-mid);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+.fv-proof-strong {
+  color: var(--navy-mid);
+  font-weight: 700;
+}
+
+/* ===== 診断本体 ===== */
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 16px 80px;
+}
+
+.q-card {
+  background: var(--white);
+  border-radius: 20px;
+  box-shadow: 0 4px 24px var(--shadow);
+  border: 1px solid var(--border);
+  margin-top: 10px;
+  overflow: hidden;
+  display: block;
+  animation: fadeUp 0.4s ease forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.q-header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--sky-pale);
+}
+
+.q-num {
+  font-size: 16px;
+  letter-spacing: 3px;
+  color: var(--sky);
+  margin-bottom: 6px;
+}
+
+.question-main-instruction {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-mid);
+  margin: 2px 0 10px;
+}
+
+.q-text {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(18px, 4.5vw, 22px);
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--navy);
+}
+
+.q-note {
+  display: none;
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-mid);
+}
+
+.q-image-wrap {
+  padding: 16px 16px 0;
+}
+
+.q-image-wrap img {
+  width: 100%;
+  max-width: 260px;
+  display: block;
+  margin: 0 auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: white;
+  padding: 8px;
+}
+
+.opts-1col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+}
+
+.opts-1col.opts-2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.opts-1col.opts-2col .opt-card.text-only {
+  min-height: 58px;
+  padding: 12px 8px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.opts-1col.opts-2col .opt-label {
+  padding: 0;
+}
+
+.opt-card {
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  background: var(--sky-bg);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.opt-card:hover {
+  border-color: var(--sky);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px var(--shadow);
+}
+
+.opt-card.selected {
+  border-color: var(--navy);
+  background: var(--sky-pale);
+  box-shadow: 0 4px 16px rgba(91,163,217,0.3);
+}
+
+.opt-card.text-only {
+  padding: 14px 14px 12px;
+  text-align: left;
+}
+
+.opt-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  background: white;
+  padding: 12px;
+  display: block;
+}
+
+.opt-label {
+  font-size: 18px;
+  color: var(--text-dark);
+  padding: 8px 6px 4px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.opt-card.text-only .opt-label {
+  padding: 0 0 6px;
+}
+
+.opt-desc {
+  font-size: 17px;
+  color: var(--text-mid);
+  padding: 0 6px 10px;
+  line-height: 1.6;
+}
+
+.opt-card.text-only .opt-desc {
+  padding: 0;
+}
+
+.opt-check {
+  display: none;
+  color: var(--navy);
+  margin-right: 2px;
+}
+
+.opt-card.selected .opt-check {
+  display: inline;
+}
+
+.nav-area {
+  padding: 4px 16px 20px;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.btn-back {
+  background: transparent;
+  color: var(--text-light);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  padding: 14px 24px;
+  font-size: 18px;
+  font-family: 'Noto Sans JP', sans-serif;
+  cursor: pointer;
+}
+
+.btn-next {
+  background: linear-gradient(135deg, var(--sky) 0%, var(--navy) 100%);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 16px 36px;
+  font-size: 18px;
+  font-weight: 700;
+  font-family: 'Noto Sans JP', sans-serif;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+.btn-next:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.loading {
+  text-align: center;
+  padding: 48px 16px;
+  display: none;
+  color: var(--text-mid);
+  font-size: 16px;
+}
+
+#result-section {
+  display: none;
+}
+
+/* ===== 診断完了:共通FV画像 ===== */
+.result-image-wrap {
+  margin-top: 8px;
+  text-align: center;
+}
+
+.result-image-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: white;
+  box-shadow: 0 4px 24px var(--shadow);
+}
+
+/* ===== なぜこの診断で判定できるのか ===== */
+.rationale-box {
+  margin-top: 8px;
+  padding: 10px 12px 11px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 2px 12px var(--shadow);
+}
+
+.rationale-title {
+  margin-bottom: 8px;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.rationale-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.rationale-item {
+  padding: 8px 10px;
+  background: #f8fcff;
+  border: 1px solid rgba(91,163,217,0.20);
+  border-radius: 10px;
+  color: var(--text-dark);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+.rationale-num {
+  display: inline-block;
+  margin-right: 4px;
+  color: var(--sky);
+  font-weight: 700;
+}
+
+.rationale-note {
+  margin-top: 8px;
+  padding: 7px 9px;
+  background: var(--sky-pale);
+  border-radius: 9px;
+  color: var(--text-mid);
+  font-size: 11.5px;
+  line-height: 1.65;
+  text-align: left;
+}
+
+/* ===== 診断結果で分かること(2列・コンパクト) ===== */
+.benefit-box {
+  margin-top: 8px;
+  padding: 10px 12px 10px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 2px 12px var(--shadow);
+}
+
+.benefit-title {
+  margin-bottom: 4px;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.benefit-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 8px;
+}
+
+.benefit-list li {
+  position: relative;
+  padding: 2px 0 2px 18px;
+  color: var(--text-dark);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.55;
+  white-space: nowrap;
+}
+
+.benefit-list li.benefit-wide {
+  grid-column: 1 / -1;
+}
+
+.benefit-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  color: var(--sky);
+  font-weight: 700;
+}
+
+/* ===== メール登録フォーム ===== */
+.signup-section {
+  margin-top: 8px;
+  padding: 12px 12px 12px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 2px 12px var(--shadow);
+}
+
+.signup-lead {
+  margin-bottom: 8px;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.email-input {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: #fbfdff;
+  color: var(--text-dark);
+  font-size: 17px;
+  font-family: 'Noto Sans JP', sans-serif;
+  line-height: 1.4;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.email-input:focus {
+  outline: none;
+  border-color: var(--sky);
+  background: #ffffff;
+}
+
+.email-input.has-error {
+  border-color: var(--error);
+}
+
+.form-message {
+  margin-top: 8px;
+  color: var(--error);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.form-message:empty {
+  display: none;
+}
+
+.btn-fix-email {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--sky);
+  border-radius: 999px;
+  background: var(--sky-pale);
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'Noto Sans JP', sans-serif;
+  cursor: pointer;
+}
+
+.btn-submit {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 15px 20px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 700;
+  font-family: 'Noto Sans JP', sans-serif;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(217, 96, 63, 0.28);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.btn-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.signup-note {
+  margin-top: 9px;
+  color: var(--text-light);
+  font-size: 12px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* ===== 監修者(コンパクト) ===== */
+.supervisor-proof {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  background: #EEF7FF;
+  border: 1px solid #9FD0EA;
+  border-radius: 12px;
+  color: #083F5C;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+
+.supervisor-avatar {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(8,63,92,0.18);
+}
+
+.supervisor-proof-text {
+  flex: 1 1 auto;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.supervisor-proof-text span {
+  display: block;
+}
+
+/* ===== 準備中(結果ページ未完成のタイプ) ===== */
+.pending-section {
+  display: none;
+  margin-top: 12px;
+  padding: 22px 18px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 2px 12px var(--shadow);
+  text-align: center;
+}
+
+.pending-title {
+  margin-bottom: 12px;
+  color: var(--navy);
+  font-family: 'Noto Serif JP', serif;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.pending-text {
+  color: var(--text-dark);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.pending-text + .pending-text {
+  margin-top: 10px;
+}
+
+.pending-code {
+  display: inline-block;
+  margin: 12px 0 4px;
+  padding: 6px 16px;
+  border-radius: 10px;
+  background: var(--sky-pale);
+  color: var(--navy);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.footer {
+  text-align: center;
+  padding: 40px 0 20px;
+  font-size: 16px;
+  color: var(--text-light);
+}
+
+@media screen and (max-width: 480px) {
+  .fv-area {
+    padding: 10px 12px 2px;
+  }
+
+  .fv-copy {
+    padding: 15px 13px 14px;
+    border-radius: 16px;
+  }
+
+  .fv-label {
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+
+  .fv-lead {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .fv-title {
+    margin-top: 7px;
+  }
+
+  .fv-proof {
+    margin-top: 8px;
+    padding-top: 8px;
+    font-size: 11px;
+    line-height: 1.55;
+  }
+
+  .container {
+    padding-top: 0;
+  }
+
+  .q-card {
+    margin-top: 6px;
+  }
+}
+
+@media (max-width: 600px) {
+  .q-text {
+    font-size: 19px;
+    line-height: 1.8;
+  }
+
+  .opt-label {
+    font-size: 17px;
+  }
+
+  .opt-desc {
+    font-size: 16px;
+  }
+
+  .opt-card img {
+    height: 200px;
+  }
+
+  .btn-next {
+    font-size: 17px;
+    padding: 16px 32px;
+  }
+
+  .btn-back {
+    font-size: 16px;
+    padding: 14px 20px;
+  }
+
+  .result-image-wrap {
+    margin-top: 8px;
+  }
+}
+</style>
+</head>
+
+<body>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1531750675449118&ev=PageView&noscript=1"
+/></noscript>
+
+<section class="fv-area" id="fvArea">
+  <div class="fv-copy">
+    <div class="fv-label">【無料・3分】</div>
+
+    <p class="fv-lead">
+      最大4問に答えるだけで、<br>
+      あなたの強みと、自分らしい進み方のヒントが分かる
+    </p>
+
+    <h1 class="fv-title">才能コンパス診断</h1>
+
+    <p class="fv-proof">
+      <span class="fv-proof-strong">1250名以上の診断実績</span><br>
+      起業家・個人事業主を多く診断してきた<br>
+      手相診断士が監修
+    </p>
+  </div>
+</section>
+
+<div id="diagnosisApp" style="display:block;">
+  <div class="container">
+    <div class="q-card" id="questionCard">
+      <div class="q-header">
+        <div class="q-num" id="questionNumber">QUESTION 01 / 04</div>
+
+        <div class="question-main-instruction">
+          利き手を見ながら、直感で質問に答えてください。
+        </div>
+
+        <div class="q-text" id="questionText"></div>
+        <div class="q-note" id="questionNote"></div>
+      </div>
+
+      <div class="q-image-wrap" id="questionImageWrap" style="display:none;">
+        <img id="questionImage" src="" alt="">
+      </div>
+
+      <div class="opts-1col" id="optionsContainer"></div>
+
+      <div class="nav-area">
+        <button class="btn-back" id="backBtn" type="button">戻る</button>
+        <button class="btn-next" id="nextBtn" type="button" disabled>次へ進む</button>
+      </div>
+    </div>
+
+    <div class="loading" id="loadingMsg">診断結果を準備しています...</div>
+
+    <div id="result-section">
+
+      <!-- ① 全タイプ共通のFV画像(タイプ名なし) -->
+      <div class="result-image-wrap">
+        <img
+          src="https://cdn.peraichi.com/userData/d6621e34-3268-445c-bb20-ddb971833921/img/d08a3a73-a05d-4362-821b-6390508cab63/_______________.png"
+          alt="診断完了です。75タイプの中から、あなたの才能タイプが判明しました"
+          loading="eager"
+        >
+      </div>
+
+      <!-- ② 診断結果で分かること -->
+      <div class="benefit-box" id="benefitBox">
+        <div class="benefit-title">【あなたの診断結果で分かること】</div>
+        <ul class="benefit-list">
+          <li>キャッチコピー</li>
+          <li>3つの強み</li>
+          <li>強みが活きる場面</li>
+          <li>つまずきやすい点</li>
+          <li class="benefit-wide">今日からできる最初の一歩</li>
+        </ul>
+      </div>
+
+      <!-- ③ 診断で才能傾向が分かる2つの理由 -->
+      <div class="rationale-box" id="rationaleBox">
+        <div class="rationale-title">【診断で才能傾向が分かる2つの理由】</div>
+
+        <div class="rationale-list">
+          <div class="rationale-item">
+            <span class="rationale-num">①</span>
+            手には「脳の使われ方」が表れると、手相学では考えられているから
+          </div>
+
+          <div class="rationale-item">
+            <span class="rationale-num">②</span>
+            知能線には、主に知力や能力の傾向が表れやすいとされているから
+          </div>
+        </div>
+
+        <div class="rationale-note">
+          ※京都大学名誉教授の久保田競先生も、著書の中で
+          「手は外部に出た脳である」と表現されています。
+        </div>
+      </div>
+
+      <!-- ④ メール登録フォーム -->
+      <form class="signup-section" id="signupForm" novalidate>
+        <p class="signup-lead">
+          入力後すぐに、この画面で結果が見られます
+        </p>
+
+        <input
+          type="email"
+          class="email-input"
+          id="emailInput"
+          name="email"
+          placeholder="例:example@gmail.com"
+          autocomplete="email"
+          inputmode="email"
+          autocapitalize="off"
+          autocorrect="off"
+          spellcheck="false"
+          aria-label="メールアドレス"
+          required
+        >
+
+        <div class="form-message" id="formMessage" role="alert" aria-live="polite"></div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">
+          無料で診断結果を見る　▶
+        </button>
+
+        <p class="signup-note">
+          ご登録後、強みを活かすヒントを<br>
+          メールでお届けします(いつでも配信停止できます)
+        </p>
+      </form>
+
+      <!-- ⑤ 監修者(社会的証明) -->
+      <div class="supervisor-proof" id="supervisorProof">
+        <img src="meta-fv-results/DSC_4920.JPG" alt="ビジネス手相診断士 輝路" class="supervisor-avatar">
+        <div class="supervisor-proof-text">
+          <span>手相診断歴13年・1,250名以上の診断実績</span>
+          <span>ビジネス手相診断士 輝路が監修</span>
+        </div>
+      </div>
+
+      <!-- ⑥ 結果ページがまだ無いタイプ用の「準備中」 -->
+      <div class="pending-section" id="pendingSection">
+        <div class="pending-title">ご登録ありがとうございます</div>
+        <p class="pending-text">
+          あなたのタイプの詳しい診断結果は、<br>
+          ただいま最終調整中です。
+        </p>
+        <div class="pending-code" id="pendingCode">---</div>
+        <p class="pending-text">
+          <strong>24時間以内に</strong>、ご登録のメールアドレスへ<br>
+          診断結果をお届けします。<br>
+          届くまで、少しだけお待ちください。
+        </p>
+      </div>
+
+      <div class="footer">ビジネス手相診断士 輝路(kiro) © 2026</div>
+    </div>
+  </div>
+</div>
+
+<script>
+
+/* =========================================================
+   メール登録の送り先(Googleスプレッドシートの受け取り口)
+========================================================= */
+const SIGNUP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzsS1hGJ4fsEP2BbtmREKy_ctOCp0GCzEixv2siXiHsvdoo-z9eyGvT7Z4RbJhO2ybP4g/exec';
+
+/* 登録後に結果を表示するページ */
+const RESULT_PAGE_URL = 'survey-result.html';
+const RESULT_FILE_DIR = 'line-results/';
+
+const IMAGE_ASSETS = {
+  Q1_A: "https://cdn.peraichi.com/userData/d6621e34-3268-445c-bb20-ddb971833921/img/8d67ae3b-1e9e-4300-93e1-47a3844163b5/17.png",
+  Q1_B: "https://cdn.peraichi.com/userData/d6621e34-3268-445c-bb20-ddb971833921/img/820409af-d9ef-4172-88a0-4e9f63b013dd/21.png",
+  Q1_C: "https://cdn.peraichi.com/userData/d6621e34-3268-445c-bb20-ddb971833921/img/bbd8991d-8ead-45d8-a7ae-0dc8ce25e549/19.png",
+  Q1_D: "https://cdn.peraichi.com/userData/d6621e34-3268-445c-bb20-ddb971833921/img/19bcce50-e7d7-4f77-a95a-a6cdfddf7bd1/20.png",
+  Q1_E: "https://cdn.peraichi.com/userData/d6621e34-3268-445c-bb20-ddb971833921/img/bf039615-601c-4bdc-977d-489815b1796d/18.png",
+
+  Q2_1: "https://cdn.peraichi.com/userData/d6621e34-3268-445c-bb20-ddb971833921/img/910a7806-77f9-465b-9be4-055629b9a200/_________200_x_200_px___19_.png",
+  Q2_2: "https://cdn.peraichi.com/userData/d6621e34-3268-445c-bb20-ddb971833921/img/ed029380-714c-013e-0474-0a58a9feac02/2.png",
+  Q2_3: "https://cdn.peraichi.com/userData/d6621e34-3268-445c-bb20-ddb971833921/img/4c1f7d94-3a28-4579-9915-c45ad865489a/_________200_x_200_px___18_.png"
+};
+
+const QUESTION_FLOW = [
+  {
+    key: 'q3',
+    question: '下記のように、手のひらを横切る線がありますか？',
+    note: '※迷ったら「ない」を選んでください',
+    imageUrl: 'https://cdn.peraichi.com/userData/d6621e34-3268-445c-bb20-ddb971833921/img/eaf70000-69a9-4b09-87aa-c4f83616156e/_________200_x_200_px___11_.png',
+    choices: [
+      { value: 'M', label: 'ある', description: '' },
+      { value: 'NONE', label: 'ない', description: '' }
+    ]
+  },
+  {
+    key: 'q2',
+    question: '手のひらの中央あたりにある横線（知能線）は、どこから始まっていますか？',
+    imageUrl: '',
+    choices: [
+      {
+        value: '1',
+        label: '生命線の起点近くから',
+        description: '',
+        imageUrl: IMAGE_ASSETS.Q2_1
+      },
+      {
+        value: '2',
+        label: '生命線と離れている',
+        description: '',
+        imageUrl: IMAGE_ASSETS.Q2_2
+      },
+      {
+        value: '3',
+        label: '生命線の途中から',
+        description: '',
+        imageUrl: IMAGE_ASSETS.Q2_3
+      }
+    ]
+  },
+  {
+    key: 'q4',
+    question: '知能線は、どこまで伸びていますか？',
+    imageUrl: '',
+    choices: [
+      {
+        value: 'X',
+        label: '小指の下まで',
+        description: '長め・横に伸びている',
+        imageUrl: 'https://cdn.peraichi.com/userData/d6621e34-3268-445c-bb20-ddb971833921/img/ed6341d0-714c-013e-b9fa-0a58a9feac02/4.png'
+      },
+      {
+        value: 'Y',
+        label: '薬指の下くらい',
+        description: '短め・横に伸びている',
+        imageUrl: 'https://cdn.peraichi.com/userData/d6621e34-3268-445c-bb20-ddb971833921/img/ed024c50-714c-013e-0475-0a58a9feac02/5.png'
+      },
+      {
+        value: 'Z',
+        label: '手首方面まで',
+        description: '斜め下・手首方面に流れている',
+        imageUrl: 'https://cdn.peraichi.com/userData/d6621e34-3268-445c-bb20-ddb971833921/img/033891d0-714d-013e-ba02-0a58a9feac02/6.png'
+      },
+      {
+        value: 'W',
+        label: '二股に分かれている',
+        description: '一方は小指の下へ、もう一方は手首方面へ流れている',
+        imageUrl: 'https://cdn.peraichi.com/userData/d6621e34-3268-445c-bb20-ddb971833921/img/23a9ac40-2d94-4509-866f-df4d30e19df1/_________200_x_200_px___12_.png'
+      }
+    ]
+  },
+  {
+    key: 'q1',
+    question: '次の5つの手型の中で一番近いものを選んでください',
+    imageUrl: '',
+    choices: [
+      {
+        value: 'A',
+        label: '現実的でタフな手',
+        description: '手のひらが正方形に近く、縦横がほぼ同じ長さ／爪が四角い／指は短め／骨太タイプの方によく見られる',
+        imageUrl: IMAGE_ASSETS.Q1_A
+      },
+      {
+        value: 'B',
+        label: '感受性豊かな手',
+        description: '手のひらが縦に長い／指先が丸い',
+        imageUrl: IMAGE_ASSETS.Q1_B
+      },
+      {
+        value: 'C',
+        label: '分析好きの手',
+        description: '指の関節がはっきりしている／指は比較的長い／骨の目立つ細身体型の方によく見られる',
+        imageUrl: IMAGE_ASSETS.Q1_C
+      },
+      {
+        value: 'D',
+        label: 'エネルギッシュな手',
+        description: '指先がヘラのように広がっている／手のひらは縦よりも横がやや長い',
+        imageUrl: IMAGE_ASSETS.Q1_D
+      },
+      {
+        value: 'E',
+        label: '感性高い手',
+        description: '指は長くて細く、先がとがっている／手は縦に長く、繊細な印象／華奢な細身体型の方によく見られる',
+        imageUrl: IMAGE_ASSETS.Q1_E
+      }
+    ]
+  }
+];
+
+let answers = {};
+let currentQuestionKey = 'q3';
+let currentDiagnosisCode = '';
+
+/* =========================================================
+   流入元の判定(GA4の記録用)
+========================================================= */
+function detectTrafficSource() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const utmSource = (params.get('utm_source') || '').toLowerCase().trim();
+    if (utmSource) {
+      return utmSource;
+    }
+
+    const referrer = (document.referrer || '').toLowerCase();
+    if (/google\.|yahoo\.|bing\./.test(referrer)) {
+      return 'search';
+    }
+  } catch (error) {
+    console.warn('流入元の判定に失敗しました:', error);
+  }
+
+  return 'direct_or_unknown';
+}
+
+const trafficSource = detectTrafficSource();
+
+/* =========================================================
+   Meta広告(ピクセル)イベント
+   - 診断完了: DiagnosisComplete(カスタム)
+   - メール登録: Lead(広告の最適化に使う)
+   ※メールアドレスなどの個人情報は送らない
+========================================================= */
+const sentMetaEvents = new Set();
+
+function trackMetaEvent(eventName, params = {}, isCustom = false) {
+  if (sentMetaEvents.has(eventName)) return;
+
+  try {
+    if (typeof window.fbq === 'function') {
+      window.fbq(isCustom ? 'trackCustom' : 'track', eventName, params);
+      sentMetaEvents.add(eventName);
+    }
+  } catch (error) {
+    console.warn('Metaピクセルへの記録に失敗しました:', eventName, error);
+  }
+}
+
+/* =========================================================
+   GA4イベント
+========================================================= */
+const sentAnalyticsEvents = new Set();
+
+function trackDiagnosisEvent(eventName, eventParams = {}, allowRepeat = false) {
+  if (!allowRepeat && sentAnalyticsEvents.has(eventName)) return;
+
+  try {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, eventParams);
+      sentAnalyticsEvents.add(eventName);
+    }
+  } catch (error) {
+    console.warn('Googleアナリティクスへの記録に失敗しました:', eventName, error);
+  }
+}
+
+function trackQuestionAnswer(questionKey) {
+  const flowKeys = getVisibleFlowKeys();
+  const displayIndex = flowKeys.indexOf(questionKey) + 1;
+
+  if (displayIndex < 1 || displayIndex > 4) return;
+
+  trackDiagnosisEvent(`diagnosis_q${displayIndex}`, {
+    question_key: questionKey,
+    question_total: flowKeys.length
+  });
+}
+
+/* =========================================================
+   画面の部品
+========================================================= */
+const fvAreaEl = document.getElementById('fvArea');
+const questionCardEl = document.getElementById('questionCard');
+const questionNumberEl = document.getElementById('questionNumber');
+const questionTextEl = document.getElementById('questionText');
+const questionNoteEl = document.getElementById('questionNote');
+const questionImageWrapEl = document.getElementById('questionImageWrap');
+const questionImageEl = document.getElementById('questionImage');
+const optionsContainerEl = document.getElementById('optionsContainer');
+const backBtnEl = document.getElementById('backBtn');
+const nextBtnEl = document.getElementById('nextBtn');
+const loadingMsgEl = document.getElementById('loadingMsg');
+const resultSectionEl = document.getElementById('result-section');
+
+const benefitBoxEl = document.getElementById('benefitBox');
+const signupFormEl = document.getElementById('signupForm');
+const emailInputEl = document.getElementById('emailInput');
+const formMessageEl = document.getElementById('formMessage');
+const submitBtnEl = document.getElementById('submitBtn');
+const supervisorProofEl = document.getElementById('supervisorProof');
+const pendingSectionEl = document.getElementById('pendingSection');
+const pendingCodeEl = document.getElementById('pendingCode');
+
+backBtnEl.addEventListener('click', goBack);
+nextBtnEl.addEventListener('click', goNext);
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/* =========================================================
+   診断の進行(質問の表示・回答・戻る/進む)
+========================================================= */
+function getQuestionConfig(key) {
+  return QUESTION_FLOW.find(q => q.key === key);
+}
+
+function isQuestionAnswered(key) {
+  return !!answers[key];
+}
+
+function getVisibleFlowKeys() {
+  if (answers.q3 === 'M') {
+    return ['q3', 'q2', 'q1'];
+  }
+
+  return ['q3', 'q2', 'q4', 'q1'];
+}
+
+function getNextQuestionKey(key) {
+  if (key === 'q3') return 'q2';
+  if (key === 'q2') return answers.q3 === 'M' ? 'q1' : 'q4';
+  if (key === 'q4') return 'q1';
+  return null;
+}
+
+function getPreviousQuestionKey(key) {
+  if (key === 'q1') return answers.q3 === 'M' ? 'q2' : 'q4';
+  if (key === 'q4') return 'q2';
+  if (key === 'q2') return 'q3';
+  return null;
+}
+
+function getNextButtonLabel(key) {
+  if (key === 'q1') return '診断結果を見る';
+  return '次へ進む';
+}
+
+function renderQuestion(key) {
+  const q = getQuestionConfig(key);
+  currentQuestionKey = key;
+
+  if (key === 'q3') {
+    fvAreaEl.style.display = 'block';
+  } else {
+    fvAreaEl.style.display = 'none';
+  }
+
+  const flowKeys = getVisibleFlowKeys();
+  const displayIndex = Math.max(0, flowKeys.indexOf(key)) + 1;
+
+  questionCardEl.style.display = 'block';
+  resultSectionEl.style.display = 'none';
+  loadingMsgEl.style.display = 'none';
+
+  questionNumberEl.textContent = `QUESTION ${String(displayIndex).padStart(2, '0')} / ${String(flowKeys.length).padStart(2, '0')}`;
+  questionTextEl.textContent = q.question;
+
+  if (q.note) {
+    questionNoteEl.textContent = q.note;
+    questionNoteEl.style.display = 'block';
+  } else {
+    questionNoteEl.textContent = '';
+    questionNoteEl.style.display = 'none';
+  }
+
+  if (q.imageUrl) {
+    questionImageWrapEl.style.display = 'block';
+    questionImageEl.src = q.imageUrl;
+    questionImageEl.alt = q.question;
+  } else {
+    questionImageWrapEl.style.display = 'none';
+    questionImageEl.src = '';
+  }
+
+  const selectedValue = answers[key] || '';
+
+  optionsContainerEl.classList.toggle('opts-2col', key === 'q3');
+
+  optionsContainerEl.innerHTML = q.choices.map(choice => {
+    const isSelected = selectedValue === choice.value;
+    const hasImage = !!choice.imageUrl;
+    const hasDesc = !!(choice.description && choice.description.trim());
+
+    return `
+      <div class="opt-card ${hasImage ? '' : 'text-only'} ${isSelected ? 'selected' : ''}" onclick="selectChoice('${q.key}', '${escapeHtml(choice.value)}', this)">
+        ${hasImage ? `<img src="${escapeHtml(choice.imageUrl)}" alt="${escapeHtml(choice.label)}">` : ''}
+        <div class="opt-label"><span class="opt-check">✓</span>${escapeHtml(choice.label)}</div>
+        ${hasDesc ? `<div class="opt-desc">${escapeHtml(choice.description)}</div>` : ''}
+      </div>
+    `;
+  }).join('');
+
+  backBtnEl.style.display = key === 'q3' ? 'none' : 'inline-block';
+  nextBtnEl.disabled = !isQuestionAnswered(key);
+  nextBtnEl.textContent = getNextButtonLabel(key);
+}
+
+function selectChoice(questionKey, value, clickedElement) {
+  answers[questionKey] = value;
+
+  if (questionKey === 'q3' && value === 'M') {
+    delete answers.q4;
+  }
+
+  trackQuestionAnswer(questionKey);
+
+  optionsContainerEl.querySelectorAll('.opt-card').forEach(card => {
+    card.classList.remove('selected');
+  });
+
+  clickedElement.classList.add('selected');
+  nextBtnEl.disabled = false;
+  nextBtnEl.textContent = getNextButtonLabel(questionKey);
+}
+
+function goNext() {
+  if (!isQuestionAnswered(currentQuestionKey)) return;
+
+  const nextKey = getNextQuestionKey(currentQuestionKey);
+
+  if (nextKey === null) {
+    diagnose();
+    return;
+  }
+
+  renderQuestion(nextKey);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goBack() {
+  const prev = getPreviousQuestionKey(currentQuestionKey);
+  if (prev) {
+    renderQuestion(prev);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function buildDiagnosisCode() {
+  if (answers.q3 === 'M') {
+    return `${answers.q1}${answers.q2}M`;
+  }
+
+  return `${answers.q1}${answers.q2}${answers.q4}`;
+}
+
+/* =========================================================
+   診断完了 → 登録画面の表示
+   (タイプ名は表示しない)
+========================================================= */
+function diagnose() {
+  fvAreaEl.style.display = 'none';
+  questionCardEl.style.display = 'none';
+  loadingMsgEl.style.display = 'block';
+
+  setTimeout(function() {
+    showSignup();
+  }, 500);
+}
+
+function showSignup() {
+  currentDiagnosisCode = buildDiagnosisCode();
+
+  fvAreaEl.style.display = 'none';
+  loadingMsgEl.style.display = 'none';
+  resultSectionEl.style.display = 'block';
+
+  trackDiagnosisEvent('diagnosis_complete', {
+    diagnosis_code: currentDiagnosisCode,
+    question_total: getVisibleFlowKeys().length,
+    traffic_source: trafficSource
+  });
+
+  trackMetaEvent('DiagnosisComplete', {
+    diagnosis_code: currentDiagnosisCode
+  }, true);
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* =========================================================
+   メールアドレスのチェック
+========================================================= */
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// よくある打ち間違い → 正しいドメイン
+const DOMAIN_TYPOS = {
+  'gmail.con': 'gmail.com',
+  'gmail.co': 'gmail.com',
+  'gmail.cm': 'gmail.com',
+  'gmail.om': 'gmail.com',
+  'gmail.comm': 'gmail.com',
+  'gmial.com': 'gmail.com',
+  'gmai.com': 'gmail.com',
+  'gamil.com': 'gmail.com',
+  'gmali.com': 'gmail.com',
+  'gmil.com': 'gmail.com',
+  'gmail.jp': 'gmail.com',
+  'yahoo.co.jo': 'yahoo.co.jp',
+  'yahoo.co.j': 'yahoo.co.jp',
+  'yahoo.cojp': 'yahoo.co.jp',
+  'yaho.co.jp': 'yahoo.co.jp',
+  'yahooo.co.jp': 'yahoo.co.jp',
+  'icloud.con': 'icloud.com',
+  'icloud.co': 'icloud.com',
+  'icoud.com': 'icloud.com',
+  'iclod.com': 'icloud.com',
+  'hotmail.con': 'hotmail.com',
+  'hotmail.co': 'hotmail.com',
+  'outlook.con': 'outlook.com',
+  'outlook.co': 'outlook.com',
+  'docomo.ne.jo': 'docomo.ne.jp',
+  'docomo.ne.j': 'docomo.ne.jp',
+  'docomo.co.jp': 'docomo.ne.jp',
+  'ezweb.ne.jo': 'ezweb.ne.jp',
+  'softbank.ne.jo': 'softbank.ne.jp',
+  'au.con': 'au.com'
+};
+
+let suggestedEmail = '';
+let typoWarningShownFor = '';
+
+function normalizeEmail(value) {
+  return String(value || '')
+    .replace(/[！-～]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0)) // 全角英数→半角
+    .replace(/　/g, ' ')
+    .trim()
+    .replace(/\s+/g, '');
+}
+
+function findTypoSuggestion(email) {
+  const atIndex = email.lastIndexOf('@');
+  if (atIndex < 0) return '';
+
+  const domain = email.slice(atIndex + 1).toLowerCase();
+  const fixedDomain = DOMAIN_TYPOS[domain];
+
+  return fixedDomain ? email.slice(0, atIndex + 1) + fixedDomain : '';
+}
+
+function showFormMessage(html) {
+  formMessageEl.innerHTML = html;
+  emailInputEl.classList.add('has-error');
+}
+
+function clearFormMessage() {
+  formMessageEl.innerHTML = '';
+  emailInputEl.classList.remove('has-error');
+}
+
+emailInputEl.addEventListener('input', function() {
+  clearFormMessage();
+  typoWarningShownFor = '';
+});
+
+formMessageEl.addEventListener('click', function(event) {
+  if (event.target && event.target.id === 'fixEmailBtn' && suggestedEmail) {
+    emailInputEl.value = suggestedEmail;
+    clearFormMessage();
+    typoWarningShownFor = '';
+    emailInputEl.focus();
+  }
+});
+
+/* =========================================================
+   登録(スプレッドシートに保存できてから結果を表示)
+========================================================= */
+signupFormEl.addEventListener('submit', async function(event) {
+  event.preventDefault();
+  if (submitBtnEl.disabled) return;
+
+  const email = normalizeEmail(emailInputEl.value);
+  emailInputEl.value = email;
+
+  if (!email) {
+    showFormMessage('メールアドレスを入力してください。');
+    emailInputEl.focus();
+    return;
+  }
+
+  if (!EMAIL_PATTERN.test(email)) {
+    showFormMessage('メールアドレスの形が正しくないようです。もう一度ご確認ください。');
+    emailInputEl.focus();
+    return;
+  }
+
+  // よくある打ち間違いは1回だけ確認する(そのまま送ることもできる)
+  const suggestion = findTypoSuggestion(email);
+  if (suggestion && typoWarningShownFor !== email) {
+    suggestedEmail = suggestion;
+    typoWarningShownFor = email;
+    showFormMessage(
+      `もしかして「${escapeHtml(suggestion)}」ですか？<br>` +
+      `<button type="button" class="btn-fix-email" id="fixEmailBtn">このアドレスに直す</button>`
+    );
+    return;
+  }
+
+  clearFormMessage();
+  setSubmitting(true);
+
+  try {
+    await saveSignup(email, currentDiagnosisCode);
+  } catch (error) {
+    console.warn('登録の保存に失敗しました:', error);
+    setSubmitting(false);
+    showFormMessage('通信がうまくいきませんでした。電波の良い場所で、もう一度お試しください。');
+    trackDiagnosisEvent('email_submit_error', {
+      diagnosis_code: currentDiagnosisCode
+    }, true);
+    return;
+  }
+
+  trackDiagnosisEvent('email_submit', {
+    diagnosis_code: currentDiagnosisCode,
+    traffic_source: trafficSource
+  });
+
+  trackMetaEvent('Lead', {
+    content_name: '才能コンパス診断',
+    content_category: currentDiagnosisCode
+  });
+
+  // 結果ページへ移動する前に、Metaへの送信が終わるよう少しだけ待つ
+  if (typeof window.fbq === 'function') {
+    await new Promise(resolve => setTimeout(resolve, 400));
+  }
+
+  await showResultAfterSignup(currentDiagnosisCode);
+});
+
+function setSubmitting(isSubmitting) {
+  submitBtnEl.disabled = isSubmitting;
+  submitBtnEl.textContent = isSubmitting ? '送信しています…' : '無料で診断結果を見る　▶';
+}
+
+async function saveSignup(email, code) {
+  const controller = ('AbortController' in window) ? new AbortController() : null;
+  const timerId = controller ? setTimeout(() => controller.abort(), 20000) : null;
+
+  try {
+    const response = await fetch(SIGNUP_ENDPOINT, {
+      method: 'POST',
+      // text/plain にすると、ブラウザの事前確認なしで送れる
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ email: email, code: code }),
+      redirect: 'follow',
+      signal: controller ? controller.signal : undefined
+    });
+
+    if (!response.ok) {
+      throw new Error('HTTP ' + response.status);
+    }
+
+    const result = await response.json();
+    if (!result || result.ok !== true) {
+      throw new Error((result && result.error) || 'unknown');
+    }
+  } finally {
+    if (timerId) clearTimeout(timerId);
+  }
+}
+
+/* 結果ページがあるか確認してから表示する */
+async function resultFileExists(code) {
+  try {
+    const response = await fetch(`${RESULT_FILE_DIR}${encodeURIComponent(code)}.html`, {
+      method: 'HEAD',
+      cache: 'no-store'
+    });
+    return response.ok;
+  } catch (error) {
+    // 確認できない場合は、結果ページへ進めてみる
+    return true;
+  }
+}
+
+async function showResultAfterSignup(code) {
+  submitBtnEl.textContent = '診断結果を表示しています…';
+
+  const exists = await resultFileExists(code);
+
+  if (exists) {
+    window.location.href = `${RESULT_PAGE_URL}?code=${encodeURIComponent(code)}`;
+    return;
+  }
+
+  // 結果ページがまだ無いタイプ:準備中を表示
+  trackDiagnosisEvent('result_pending_view', {
+    diagnosis_code: code
+  });
+
+  benefitBoxEl.style.display = 'none';
+  signupFormEl.style.display = 'none';
+  supervisorProofEl.style.display = 'none';
+  pendingCodeEl.textContent = code;
+  pendingSectionEl.style.display = 'block';
+
+  pendingSectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+renderQuestion('q3');
+</script>
+
+</body>
+</html>
